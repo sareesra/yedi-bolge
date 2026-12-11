@@ -12,11 +12,14 @@
   // Jüri için örnek geçmiş: bazı alt başlıklarda zorlanmış bir öğrenci
   function demoProgress() {
     var p = A.emptyProgress();
-    var plan = { "e9-mani": [0, 0, 1, 0], "e9-olcu": [0, 1, 0], "e9-birim": [1, 1, 1, 1, 1], "e9-atasozu": [1, 1, 0, 1],
-      "t9-takvim": [0, 0, 1], "t9-cag": [1, 1, 1, 1, 1], "c9-izohips": [0, 1, 0, 0], "c9-olcek": [1, 1, 1, 0, 1] };
-    Object.keys(plan).forEach(function (sub) {
-      var qs = HO.LEARN_QUESTIONS.filter(function (q) { return q.subtopic === sub; });
-      plan[sub].forEach(function (ok, i) { A.record(p, qs[i % qs.length], !!ok); });
+    var patterns = [[0, 0, 1, 0, 0], [1, 1, 1, 1, 1], [0, 1, 0], [1, 1, 0, 1], [1, 0, 1, 1, 1]];
+    Object.keys(HO.CURRICULUM).forEach(function (s) {
+      var subs = [];
+      (HO.CURRICULUM[s][9] || []).forEach(function (u) { u.topics.forEach(function (t) { subs = subs.concat(t.subtopics); }); });
+      subs.slice(0, 5).forEach(function (st, k) {
+        var qs = HO.LEARN_QUESTIONS.filter(function (q) { return q.subtopic === st.id; });
+        if (qs.length) patterns[k].forEach(function (ok, i) { A.record(p, qs[i % qs.length], !!ok); });
+      });
     });
     p.retry = []; p.recent = [];
     return p;
@@ -89,7 +92,7 @@
     topics: function () {
       var tops = topicsAll();
       return crumbs() + '<h2>Konu seç</h2>' +
-        (HO.CURRICULUM_SAMPLE ? '<p class="hint">Örnek içerik: Konular MEB kitaplarına göre güncellenecek.</p>' : '') +
+        (HO.SAMPLE[L.subject] ? '<p class="hint">Örnek içerik: Konular MEB kitabına göre güncellenecek.</p>' : '<p class="hint">Konular ve sorular MEB ' + L.grade + '. sınıf ders kitabına göre hazırlandı.</p>') +
         units().map(function (u) {
           return '<h3>' + esc(u.name) + '</h3><div class="topics">' + u.topics.map(function (t) {
             var rep = A.report(progress, t.subtopics), done = rep.filter(function (r) { return r.total; });
@@ -168,6 +171,7 @@
         if (i === q.answer) b.classList.add("right"); else if (i === choice) b.classList.add("wrong");
       });
       $("learnFoot").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "Doğru!" : "Yanlış. Doğru cevap: " + HO.LETTERS[q.answer]) + '</b><p>' + esc(q.explain) + '</p>' +
+        (q.page ? '<p class="hint">Ders kitabı, sayfa ' + (+q.page) + '</p>' : '') +
         (ok ? "" : '<p class="hint">Bu soruyu birkaç soru sonra tekrar soracağım.</p>') + '</div>' +
         '<div class="actions"><button class="primary" id="nextQ">Sonraki soru</button><button class="ghost" data-v="report">Durumumu gör</button></div>';
       var aside = document.querySelector("#learnBody .quiz-grid aside .bars");

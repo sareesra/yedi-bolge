@@ -61,6 +61,8 @@
     var owners = {};
     HO.PAWNS.forEach(function (p) { owners[p.region] = p.id; });
     HO.$("homeMap").innerHTML = HO.renderMap({ owners: owners });
-    if (!HO.CURRICULUM_SAMPLE) HO.$("sampleNote").hidden = true;
+    var samples = Object.keys(HO.SAMPLE).filter(function (k) { return HO.SAMPLE[k]; }).map(function (k) { return HO.SUBJECTS[k].toLocaleLowerCase("tr"); });
+    if (samples.length) HO.$("sampleNote").textContent = "Not: Öğrenme modunda " + samples.join(" ve ") + " konuları şimdilik örnek içeriktir. MEB kitaplarına göre güncellenecektir.";
+    else HO.$("sampleNote").hidden = true;
   });
 })();

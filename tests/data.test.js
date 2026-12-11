@@ -23,6 +23,20 @@
     });
   });
 
+  test("MEB kitabından gelen her alt başlıkta en az 6 soru ve kitap sayfası var", function () {
+    Object.keys(HO.CURRICULUM).forEach(function (s) {
+      if (HO.SAMPLE[s]) return;
+      Object.keys(HO.CURRICULUM[s]).forEach(function (g) {
+        ok(HO.CURRICULUM[s][g].length > 0, s + " " + g + ": ünite yok");
+        HO.CURRICULUM[s][g].forEach(function (u) { u.topics.forEach(function (t) { t.subtopics.forEach(function (st) {
+          var qs = HO.LEARN_QUESTIONS.filter(function (q) { return q.subtopic === st.id; });
+          ok(qs.length >= 6, st.id + ": " + qs.length + " soru");
+          qs.forEach(function (q) { ok(q.page > 0, q.id + ": sayfa yok"); });
+        }); }); });
+      });
+    });
+  });
+
   test("öğrenme soruları: şekil doğru, alt başlıklar müfredatta var", function () {
     var subs = {};
     Object.keys(HO.CURRICULUM).forEach(function (s) {

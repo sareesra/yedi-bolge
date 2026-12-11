@@ -1,20 +1,15 @@
 /* ÖĞRENME MODU İÇERİĞİ
- * ŞİMDİLİK ÖRNEK İÇERİK: MEB kitaplarının PDF'leri gelince konu başlıkları
- * kitaptaki ünite ve konularla değiştirilecek, sorular kitaba göre yazılacak.
+ * Edebiyat ve coğrafya şimdilik ÖRNEK İÇERİK: MEB kitaplarının PDF'leri gelince
+ * kitaptaki ünite ve konularla değiştirilecek. Tarih 9 MEB kitabından gelir (js/data/learn/).
  * Biçim: HO.CURRICULUM[ders][sınıf] = [ünite{id,name,topics:[konu{id,name,subtopics:[{id,name}]}]}]
  */
 (function () {
   var HO = window.HO = window.HO || {};
-  HO.CURRICULUM_SAMPLE = true;
+  // Hâlâ örnek içerikle duran dersler (MEB kitabı gelince false olur)
+  HO.SAMPLE = { tarih: false, edebiyat: true, cografya: true };
 
   HO.CURRICULUM = {
-    tarih: {
-      9: [{ id: "t9u1", name: "Tarih ve Zaman", topics: [
-        { id: "t9-yontem", name: "Tarih biliminin yöntemi", subtopics: [
-          { id: "t9-kaynak", name: "Tarihî kaynaklar" }, { id: "t9-yazim", name: "Tarih yazıcılığı" }] },
-        { id: "t9-zaman", name: "Zaman ve takvim", subtopics: [
-          { id: "t9-takvim", name: "Takvimler" }, { id: "t9-cag", name: "Çağlar" }] }] }]
-    },
+    tarih: { 9: [] },
     cografya: {
       9: [{ id: "c9u1", name: "Doğal Sistemler", topics: [
         { id: "c9-harita", name: "Harita bilgisi", subtopics: [
@@ -36,33 +31,14 @@
     return { id: id, subject: s, grade: g, topic: t, subtopic: st, difficulty: d, region: r, q: text, options: o, answer: a, explain: e };
   }
 
-  HO.LEARN_QUESTIONS = [
-    // TARİH 9
-    q("t9-1", "tarih", 9, "t9-yontem", "t9-kaynak", "kolay", null, "Bir olayı bizzat yaşayan kişinin yazdığı hatırat, tarih araştırmasında nasıl bir kaynak sayılır?",
-      ["İkinci el kaynak", "Birinci el kaynak", "Sözlü kaynak", "Yardımcı bilim", "Efsane"], 1, "Olayı yaşayan ya da gören kişinin bıraktığı belgeler birinci el (birincil) kaynaktır."),
-    q("t9-2", "tarih", 9, "t9-yontem", "t9-kaynak", "orta", "guneydogu", "Aşağıdakilerden hangisi yazısız (yazılı olmayan) bir tarihî kaynaktır?",
-      ["Orhun Yazıtları", "Divanü Lügati't-Türk", "Göbeklitepe'deki dikilitaşlar", "Bir padişah fermanı", "Kutadgu Bilig"], 2, "Göbeklitepe'nin dikilitaşları yazının icadından çok önceye aittir. Bu nedenle yazısız (arkeolojik) kaynaktır."),
-    q("t9-3", "tarih", 9, "t9-yontem", "t9-kaynak", "zor", null, "Bir tarihçinin geçmişteki bir olayı kendi döneminin değer yargılarıyla değil, olayın yaşandığı dönemin şartlarıyla değerlendirmesi hangi ilkeye uygundur?",
-      ["Olayları sadece tarih sırasıyla vermek", "Tek kaynağa dayanmak", "Anakronizme düşmemek", "Sözlü kaynakları yok saymak", "Olayları hikâye ederek anlatmak"], 2, "Geçmişi bugünün ölçüleriyle yargılamak anakronizmdir. Tarihçi olayı kendi dönemi içinde değerlendirmelidir."),
-    q("t9-4", "tarih", 9, "t9-yontem", "t9-yazim", "kolay", null, "Olayları kaynaklara dayanarak, sebep-sonuç ilişkisi içinde inceleyen tarih yazıcılığı türü hangisidir?",
-      ["Hikâye edici tarih", "Öğretici tarih", "Destani anlatım", "Araştırmacı (bilimsel) tarih", "Menkıbe"], 3, "Araştırmacı tarih, olayları neden ve sonuçlarıyla, kaynakları karşılaştırarak inceler."),
-    q("t9-5", "tarih", 9, "t9-yontem", "t9-yazim", "orta", null, "Heredot'un eserlerinde görülen, olayları duyduğu ve gördüğü şekliyle anlatan tarih yazıcılığı türü hangisidir?",
-      ["Hikâye edici tarih", "Araştırmacı tarih", "Öğretici tarih", "Kronoloji", "Arkeoloji"], 0, "Heredot olayları anlatı biçiminde, duyduklarını da katarak aktarmıştır. Bu hikâye edici tarih yazıcılığıdır."),
-    q("t9-6", "tarih", 9, "t9-yontem", "t9-yazim", "zor", null, "Tarih biliminde deney yapılamamasının temel sebebi nedir?",
-      ["Kaynakların az olması", "Tarihî olayların aynı şartlarla bir daha tekrarlanmaması", "Tarihçilerin farklı dilleri bilmemesi", "Arkeolojinin yeni bir bilim olması", "Takvimlerin farklı olması"], 1, "Tarihî olaylar bir kez yaşanır ve aynı şartlarda tekrar edilemez. Bu yüzden deneyle sınanamaz."),
-    q("t9-7", "tarih", 9, "t9-zaman", "t9-takvim", "kolay", null, "Hicri takvim hangi gök cisminin hareketlerine göre düzenlenmiştir?",
-      ["Güneş", "Ay", "Venüs", "Yıldızlar", "Mars"], 1, "Hicri takvim Ay yılı esaslıdır. Bir yıl yaklaşık 354 gündür."),
-    q("t9-8", "tarih", 9, "t9-zaman", "t9-takvim", "orta", null, "Miladi takvimde başlangıç olarak hangi olay kabul edilir?",
-      ["Hicret", "Roma'nın kuruluşu", "Hz. İsa'nın doğumu", "Yazının icadı", "İstanbul'un fethi"], 2, "Miladi takvim, Hz. İsa'nın doğumunu başlangıç kabul eder."),
-    q("t9-9", "tarih", 9, "t9-zaman", "t9-takvim", "zor", null, "Osmanlı Devleti'nde kullanılan Rumi takvim hangi iki özelliği birleştirir?",
-      ["Ay yılı ve Hz. İsa'nın doğumu başlangıcı", "Güneş yılı (Jülyen takvimi) ve Hicret başlangıcı", "On iki hayvanlı Türk takvimi ve Ay yılı", "Güneş yılı ve Roma'nın kuruluşu başlangıcı", "Ay yılı ve İstanbul'un fethi başlangıcı"], 1, "Rumi takvim Jülyen takvimine göre güneş yılını kullanır, yılları ise Hicret'ten (622) başlatır."),
-    q("t9-10", "tarih", 9, "t9-zaman", "t9-cag", "kolay", null, "Tarih öncesi devirler ile tarihî devirleri ayıran gelişme hangisidir?",
-      ["Ateşin bulunması", "Tekerleğin icadı", "Yazının icadı", "Madenlerin işlenmesi", "Paranın kullanılması"], 2, "Yazının Sümerlerce icadı (yaklaşık MÖ 3200) tarihî devirlerin başlangıcı kabul edilir."),
-    q("t9-11", "tarih", 9, "t9-zaman", "t9-cag", "orta", "marmara", "Orta Çağ'ı bitirip Yeni Çağ'ı başlatan olay olarak genellikle hangisi kabul edilir?",
-      ["Kavimler Göçü", "Coğrafi Keşifler", "Fransız İhtilali", "İstanbul'un fethi (1453)", "Malazgirt Savaşı"], 3, "1453'te İstanbul'un fethi Yeni Çağ'ın başlangıcı kabul edilir."),
-    q("t9-12", "tarih", 9, "t9-zaman", "t9-cag", "zor", null, "Tarihin çağlara ayrılmasında hangi ölçüt kullanılır?",
-      ["Her çağın eşit uzunlukta olması", "Hükümdarların doğum tarihleri", "Geniş bir alanı etkileyen ve sonuçları uzun süren büyük olaylar", "Sadece Avrupa'daki savaşlar", "Takvimlerin değişmesi"], 2, "Çağlar, çok geniş bir alanı etkileyen ve kalıcı sonuçlar doğuran olaylarla başlatılıp bitirilir."),
+  /* MEB kitabından üretilen ünite dosyaları (js/data/learn/*.js) bunu çağırır. */
+  HO.addUnit = function (subject, grade, unit, questions) {
+    var g = (HO.CURRICULUM[subject] = HO.CURRICULUM[subject] || {});
+    (g[grade] = g[grade] || []).push(unit);
+    questions.forEach(function (q) { q.subject = subject; q.grade = grade; HO.LEARN_QUESTIONS.push(q); });
+  };
 
+  HO.LEARN_QUESTIONS = [
     // COĞRAFYA 9
     q("c9-1", "cografya", 9, "c9-harita", "c9-olcek", "kolay", null, "1/100.000 ölçekli bir haritada 1 cm gerçekte kaç km'dir?",
       ["0,1 km", "1 km", "10 km", "100 km", "1000 km"], 1, "100.000 cm = 1000 m = 1 km."),
