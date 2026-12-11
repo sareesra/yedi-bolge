@@ -46,6 +46,10 @@
 
   <!-- OYUN KURULUMU -->
   <section id="setup" class="screen band">
+    <div class="modeswitch" role="group" aria-label="Oyun türü">
+      <button class="on" aria-pressed="true">Aynı ekranda</button>
+      <button data-go="online" aria-pressed="false">Çevrimiçi: herkes kendi telefonunda</button>
+    </div>
     <h2>Oyunu kur</h2>
     <div class="setup-grid">
       <div>
@@ -95,6 +99,15 @@
     <div class="win" id="winBox"></div>
   </section>
 
+  <!-- ÇEVRİMİÇİ OYUN -->
+  <section id="online" class="screen band">
+    <div class="modeswitch" role="group" aria-label="Oyun türü">
+      <button data-go="setup" aria-pressed="false">Aynı ekranda</button>
+      <button class="on" aria-pressed="true">Çevrimiçi: herkes kendi telefonunda</button>
+    </div>
+    <div id="onlineBody"></div>
+  </section>
+
   <!-- ÖĞRENME -->
   <section id="learn" class="screen band">
     <div id="learnBody"></div>
@@ -107,7 +120,8 @@
       <p class="lead">Yedi Bölge, TÜBİTAK lise araştırma projeleri kapsamında edebiyat alanında hazırlanan bir oyun ve öğrenme sitesidir. Proje, Türkiye'nin yedi coğrafi bölgesinin söz varlığını (deyimler, atasözleri, yöresel söyleyişler), tarihini ve coğrafyasını bir harita oyunuyla tanıtmayı ve öğrencilerin MEB müfredatına göre sınavlara hazırlanmasını amaçlar.</p>
 
       <h3>Oyun modu</h3>
-      <p>4–6 oyuncu, aynı ekranın başında sırayla oynar. Her oyuncu, yedi bölgeden birinin yöresel kıyafetini giyen bir piyon seçer. Sırası gelen oyuncu bir bölge ve bir zorluk seçer, 5 şıklı bir soru kartı açılır. Doğru cevap kolayda 10, ortada 15, zorda 20 puan getirir. Her bölgede, o bölgeden en çok puan toplayan oyuncunun piyonu durur. Hedef puana ilk ulaşan oyunu kazanır. Projenin kutu oyunu da aynı kurallarla oynanır.</p>
+      <p>4–6 oyuncu, aynı ekranın başında ya da çevrimiçi olarak herkes kendi telefonundan sırayla oynar. Her oyuncu, yedi bölgeden birinin yöresel kıyafetini giyen bir piyon seçer. Sırası gelen oyuncu bir bölge ve bir zorluk seçer, 5 şıklı bir soru kartı açılır. Doğru cevap kolayda 10, ortada 15, zorda 20 puan getirir. Her bölgede, o bölgeden en çok puan toplayan oyuncunun piyonu durur. Hedef puana ilk ulaşan oyunu kazanır. Projenin kutu oyunu da aynı kurallarla oynanır.</p>
+      <p>Çevrimiçi oyunda oyunculardan biri oda kurar, diğerleri 4 harfli oda koduyla katılır. Cihazlar birbirine doğrudan bağlanır (WebRTC, PeerJS). Oyunun durumu odayı kuranın cihazında tutulur, sunucuya kayıt yapılmaz.</p>
 
       <h3>Öğrenme modu nasıl uyum sağlar?</h3>
       <p>Site yapay zekâ kullanmaz, öğrencinin cevaplarından basit kurallarla sonuç çıkarır:</p>
@@ -163,9 +177,12 @@
 <script src="js/data/learn/cografya-9-u7.js"></script>
 <script src="js/logic/game.js"></script>
 <script src="js/logic/adaptive.js"></script>
+<script src="js/logic/room.js"></script>
+<script src="js/net/online.js"></script>
 <script src="js/ui/map.js"></script>
 <script src="js/ui/common.js"></script>
 <script src="js/ui/game-ui.js"></script>
 <script src="js/ui/learn-ui.js"></script>
+<script src="js/ui/online-ui.js"></script>
 </body>
 </html>

@@ -212,3 +212,27 @@ dialog::backdrop{background:#0c163099}
   .win{text-align:center;justify-items:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Çevrimiçi ---------- */
+.modeswitch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.modeswitch button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:600;color:var(--soft)}
+.modeswitch button.on{background:var(--cob);color:#fff}
+.online-form{max-width:760px}
+.online-form>label{display:block;font-weight:700;margin-bottom:6px}
+.online-form input{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+#oName{width:min(320px,100%)}
+.online-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.online-choices .choice{border:2px solid var(--line);border-radius:var(--r);padding:16px;background:var(--panel);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.online-choices h3{margin:0}
+.code-in{text-transform:uppercase;letter-spacing:.3em;font-weight:800;font-size:22px;width:9ch}
+.lobby-head{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+.lobby-head small{display:block;color:var(--soft)}
+.room-code{font-size:44px;letter-spacing:.2em;color:var(--cob)}
+.invite{display:flex;flex-direction:column;gap:6px;min-width:0}
+.invite code{font-size:13px;word-break:break-all;background:var(--panel);padding:4px 8px;border-radius:6px}
+.lobby-list li{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--soft)}
+.scores li.off{opacity:.6}
+.online-card{max-width:720px;margin:0 auto}
+.card-foot{padding:0 20px}
+.card-foot .primary{margin-top:12px}

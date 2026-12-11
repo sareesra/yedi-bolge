@@ -56,7 +56,7 @@
     document.querySelectorAll(".screen").forEach(function (s) { s.classList.toggle("on", s.id === id); });
     document.querySelectorAll(".top nav button").forEach(function (b) {
       var g = b.dataset.go;
-      b.classList.toggle("on", g === id || (g === "setup" && (id === "board" || id === "winner")));
+      b.classList.toggle("on", g === id || (g === "setup" && (id === "board" || id === "winner" || id === "online")));
     });
     var back = HO.$("backBtn"); if (back) back.hidden = id === "home";
     window.scrollTo(0, 0);

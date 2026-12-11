@@ -13,6 +13,8 @@ function throws(fn){var t=false;try{fn()}catch(e){t=true}if(!t)throw new Error('
 <script src="../js/data/map-cells.js"></script>
 <script src="../js/logic/game.js"></script>
 <script src="../js/logic/adaptive.js"></script>
+<script src="../js/art/pawns.js"></script>
+<script src="../js/logic/room.js"></script>
 <script src="../js/data/cards/marmara.js"></script>
 <script src="../js/data/cards/ege.js"></script>
 <script src="../js/data/cards/akdeniz.js"></script>
@@ -38,6 +40,7 @@ function throws(fn){var t=false;try{fn()}catch(e){t=true}if(!t)throw new Error('
 <script src="game.test.js"></script>
 <script src="adaptive.test.js"></script>
 <script src="data.test.js"></script>
+<script src="room.test.js"></script>
 <script>
 var pass=results.filter(function(r){return r[0]}).length;
 document.getElementById('sum').textContent=pass+' / '+results.length+' test geçti';
