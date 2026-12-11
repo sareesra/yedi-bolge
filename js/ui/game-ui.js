@@ -130,7 +130,7 @@
     if (c) openCard(c);
   });
   $("quitGame").addEventListener("click", function () {
-    if (confirm("Oyunu bitirmek istediğine emin misin? Puanlar silinecek.")) { state = null; HO.show("home"); }
+    if (HO.confirmTwice($("quitGame"), "Puanlar silinecek. Emin misin?")) { state = null; HO.show("home"); }
   });
   HO.onShow("board", function () { if (!state) { HO.show("setup"); return; } renderBoard(); });
 

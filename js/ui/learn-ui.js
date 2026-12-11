@@ -176,7 +176,7 @@
       return;
     }
     if (t.id === "nextQ") { nextQuestion(); return; }
-    if (t.id === "resetProg" && confirm("Bu profilin bütün ilerlemesi silinecek. Emin misin?")) {
+    if (t.id === "resetProg" && HO.confirmTwice(t, "Bütün ilerlemen silinecek. Emin misin?")) {
       progress = L.profile === DEMO ? demoProgress() : A.emptyProgress(); saveProgress(); render();
     }
   });

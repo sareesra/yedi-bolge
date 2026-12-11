@@ -25,6 +25,14 @@
     if (b) HO.show(b.dataset.go);
   });
 
+  // confirm() yerine: ilk basışta düğme "Emin misin?" olur, ikinci basış onaylar
+  HO.confirmTwice = function (btn, ask) {
+    if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; return true; }
+    btn.dataset.label = btn.textContent; btn.dataset.armed = "1"; btn.textContent = ask;
+    setTimeout(function () { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.label; } }, 4000);
+    return false;
+  };
+
   var tt;
   HO.toast = function (msg) {
     var t = HO.$("toast");
