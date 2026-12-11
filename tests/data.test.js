@@ -14,6 +14,13 @@
       ok(HO.regionById(c.region), c.id + ": bölge");
       ok(HO.SUBJECTS[c.subject], c.id + ": ders");
       ok(!ids[c.id], "tekrarlanan id " + c.id); ids[c.id] = 1;
+      ok(Array.isArray(c.il), c.id + ": il listesi yok");
+      c.il.forEach(function (n) {
+        var i = HO.MAP.provinces.indexOf(n);
+        ok(i >= 0, c.id + ": bilinmeyen il " + n);
+        ok(HO.MAP.cells.some(function (x) { return x.p === i && x.r === c.region; }), c.id + ": " + n + " bu bölgede değil");
+      });
+      ok(!c.il.length || c.place, c.id + ": yer adı yok");
     });
     HO.REGIONS.forEach(function (r) {
       HO.DIFFS.forEach(function (d) {

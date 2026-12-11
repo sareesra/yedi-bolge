@@ -42,14 +42,19 @@ P = {
 }
 assert sum(len(v) for v in P.values()) == 81
 # İl merkezi olmayan kıyı noktaları: Akdeniz kıyı şeridinin bölgede kalması için
+NAMES = {'marmara': ['Edirne', 'Kırklareli', 'Tekirdağ', 'İstanbul', 'Kocaeli', 'Sakarya', 'Yalova', 'Bursa', 'Bilecik', 'Balıkesir', 'Çanakkale'], 'ege': ['İzmir', 'Manisa', 'Aydın', 'Denizli', 'Muğla', 'Uşak', 'Kütahya', 'Afyonkarahisar'], 'akdeniz': ['Antalya', 'Isparta', 'Burdur', 'Mersin', 'Adana', 'Osmaniye', 'Hatay', 'Kahramanmaraş'], 'icanadolu': ['Ankara', 'Eskişehir', 'Konya', 'Karaman', 'Aksaray', 'Niğde', 'Nevşehir', 'Kırşehir', 'Kırıkkale', 'Çankırı', 'Yozgat', 'Sivas', 'Kayseri'], 'karadeniz': ['Bolu', 'Düzce', 'Zonguldak', 'Karabük', 'Bartın', 'Kastamonu', 'Sinop', 'Samsun', 'Çorum', 'Amasya', 'Tokat', 'Ordu', 'Giresun', 'Gümüşhane', 'Bayburt', 'Trabzon', 'Rize', 'Artvin'], 'doguanadolu': ['Erzurum', 'Erzincan', 'Kars', 'Ardahan', 'Iğdır', 'Ağrı', 'Van', 'Muş', 'Bitlis', 'Bingöl', 'Tunceli', 'Elazığ', 'Malatya', 'Hakkari'], 'guneydogu': ['Gaziantep', 'Kilis', 'Şanlıurfa', 'Adıyaman', 'Diyarbakır', 'Mardin', 'Batman', 'Siirt', 'Şırnak']}
+for r in P: assert len(NAMES[r]) == len(P[r]), r
+# İl merkezi olmayan kıyı noktaları: Akdeniz kıyı şeridinin bölgede kalması için
 P['akdeniz'] += [(32.0,36.55),(32.85,36.1),(33.55,36.2),(33.93,36.38),(31.4,36.8),(29.6,36.25)]
+NAMES['akdeniz'] += ['Antalya','Mersin','Mersin','Mersin','Antalya','Antalya']
+PROV = [n for r in NAMES for n in dict.fromkeys(NAMES[r])]
 
 K = math.cos(math.radians(39))
 def proj(lon, lat):
     return ((lon - 25.6) * K * 60, (42.4 - lat) * 60)
 
 poly = [proj(*p) for p in OUTLINE]
-cities = [(proj(*c), r) for r, cs in P.items() for c in cs]
+cities = [(proj(*c), r, NAMES[r][i]) for r, cs in P.items() for i, c in enumerate(cs)]
 
 def inside(x, y):
     n, c = len(poly), False
@@ -69,14 +74,16 @@ while y < H:
     x = S + (dx / 2 if row % 2 else 0)
     while x < W:
         if inside(x, y):
-            r = min(cities, key=lambda c: (c[0][0] - x) ** 2 + (c[0][1] - y) ** 2)[1]
-            cells.append({'x': round(x, 1), 'y': round(y, 1), 'r': r})
+            c = min(cities, key=lambda c: (c[0][0] - x) ** 2 + (c[0][1] - y) ** 2)
+            cells.append({'x': round(x, 1), 'y': round(y, 1), 'r': c[1], 'p': PROV.index(c[2])})
         x += dx
     y += dy; row += 1
 
 counts = {r: sum(1 for c in cells if c['r'] == r) for r in P}
 print(len(cells), counts)
-out = {'w': round(W), 'h': round(H), 'size': S, 'cells': cells}
+out = {'w': round(W), 'h': round(H), 'size': S, 'provinces': PROV, 'cells': cells}
+missing = [n for i, n in enumerate(PROV) if not any(c['p'] == i for c in cells)]
+print('hücresiz iller:', missing)
 path = os.path.join(os.path.dirname(__file__), '..', 'js', 'data', 'map-cells.js')
 with open(path, 'w') as f:
     f.write('/* tools/build_map.py ile üretildi, elle düzenlemeyin */\n')

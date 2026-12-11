@@ -142,6 +142,8 @@
     $("cardBox").style.setProperty("--c", r.color);
     $("cardBox").innerHTML =
       '<div class="card-head"><span>' + esc(r.name) + '</span><span>' + esc(HO.SUBJECTS[c.subject]) + '</span><span>' + d.name + ' · ' + d.points + ' puan</span></div>' +
+      '<div class="card-map">' + HO.renderMap({ mini: true, highlight: c.region, places: c.il }) +
+        '<div><small>' + esc(r.name) + ' Bölgesi</small><b>' + esc(c.place || "Bölgenin geneli") + '</b></div></div>' +
       '<div class="card-who">' + HO.pawnImg(p.pawn, "xs") + '<b>' + esc(p.name) + '</b></div>' +
       (state.timer ? '<div class="timer"><i id="tbar"></i><span id="tnum">' + state.timer + '</span></div>' : '') +
       '<p class="q" id="cardQ">' + esc(c.q) + '</p>' +
