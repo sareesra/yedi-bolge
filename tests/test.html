@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Testler</title>
+<style>body{font:15px system-ui;padding:20px}.ok{color:#1a7f37}.no{color:#c62828}</style></head>
+<body><h1 id="sum">Testler</h1><ul id="out"></ul>
+<script>
+var results=[];
+function test(name,fn){try{fn();results.push([true,name])}catch(e){results.push([false,name+' — '+e.message])}}
+function eq(a,b){if(JSON.stringify(a)!==JSON.stringify(b))throw new Error('beklenen '+JSON.stringify(b)+', gelen '+JSON.stringify(a))}
+function ok(v,m){if(!v)throw new Error(m||'yanlış')}
+function throws(fn){var t=false;try{fn()}catch(e){t=true}if(!t)throw new Error('hata bekleniyordu')}
+</script>
+<script src="../js/data/regions.js"></script>
+<script src="../js/logic/game.js"></script>
+<script src="../js/logic/adaptive.js"></script>
+<script src="../js/data/cards/marmara.js"></script>
+<script src="../js/data/cards/ege.js"></script>
+<script src="../js/data/cards/akdeniz.js"></script>
+<script src="../js/data/cards/icanadolu.js"></script>
+<script src="../js/data/cards/karadeniz.js"></script>
+<script src="../js/data/cards/doguanadolu.js"></script>
+<script src="../js/data/cards/guneydogu.js"></script>
+<script src="../js/data/curriculum.js"></script>
+<script src="game.test.js"></script>
+<script src="adaptive.test.js"></script>
+<script src="data.test.js"></script>
+<script>
+var pass=results.filter(function(r){return r[0]}).length;
+document.getElementById('sum').textContent=pass+' / '+results.length+' test geçti';
+document.getElementById('sum').className=pass===results.length?'ok':'no';
+document.getElementById('out').innerHTML=results.map(function(r){return '<li class="'+(r[0]?'ok':'no')+'">'+(r[0]?'✓ ':'✗ ')+r[1].replace(/</g,'&lt;')+'</li>'}).join('');
+</script></body></html>

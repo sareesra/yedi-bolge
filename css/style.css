@@ -1,0 +1,3 @@
+.tmap{width:100%;height:auto;display:block}
+.tmap .region polygon{stroke:#fff;stroke-width:1.2}
+.tmap .rlabel{font:700 13px system-ui;fill:#14213d;paint-order:stroke;stroke:#fff;stroke-width:3px}

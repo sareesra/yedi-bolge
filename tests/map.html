@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Harita testi</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>body{padding:20px;background:#fff}.pw{display:flex;gap:12px;flex-wrap:wrap}.pw div{width:90px;text-align:center;font-size:13px}</style>
+</head><body>
+<div id="m" style="max-width:900px"></div>
+<div class="pw" id="p"></div>
+<script src="../js/data/regions.js"></script>
+<script src="../js/data/map-cells.js"></script>
+<script src="../js/art/pawns.js"></script>
+<script src="../js/ui/map.js"></script>
+<script>
+var owners={};HO.PAWNS.forEach(function(p){owners[p.region]=p.id});
+document.getElementById('m').innerHTML=HO.renderMap({owners:owners});
+document.getElementById('p').innerHTML=HO.PAWNS.map(function(p){return '<div>'+p.svg+'<br>'+p.name+'</div>'}).join('');
+</script></body></html>
