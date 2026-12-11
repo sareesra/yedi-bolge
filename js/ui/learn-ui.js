@@ -34,7 +34,7 @@
       if (name === DEMO) HO.store.set("yb.p." + DEMO, demoProgress());
     }
     L.profile = name; progress = loadProgress(name);
-    L.view = "subject"; render();
+    go("subject");
   }
 
   function units() { return (HO.CURRICULUM[L.subject] || {})[L.grade] || []; }
@@ -145,10 +145,19 @@
   }
 
   function render() { $("learnBody").innerHTML = views[L.view](); }
+  function snap() { return { s: "learn", v: L.view, subject: L.subject, grade: L.grade, topic: L.topic }; }
+  // Görünüm değiştir ve tarayıcı geçmişine ekle (geri tuşu bir önceki adıma döner)
+  function go(view) { L.view = view; render(); HO.nav.push(snap()); }
+  HO.onPop("learn", function (st) {
+    if (!st.v || !L.profile) { HO.onShowLearn(); return; }
+    L.subject = st.subject; L.grade = st.grade; L.topic = st.topic;
+    if (st.v === "quiz") { L.q = A.next(progress, pool()); L.answered = false; }
+    L.view = st.v; render();
+  });
 
   function nextQuestion() {
     L.q = A.next(progress, pool()); L.answered = false;
-    L.view = "quiz"; render();
+    if (L.view === "quiz") render(); else go("quiz");   // sonraki soru geçmişe eklenmez
   }
 
   $("learnBody").addEventListener("click", function (e) {
@@ -157,10 +166,10 @@
     if (t.dataset.v) {
       if (t.dataset.v === "profile") { L.subject = null; L.topic = null; }
       if (t.dataset.v === "report" && !L.profile) return;
-      L.view = t.dataset.v; render(); return;
+      go(t.dataset.v); return;
     }
-    if (t.dataset.s) { L.subject = t.dataset.s; render(); return; }
-    if (t.dataset.g) { L.grade = +t.dataset.g; L.view = "topics"; render(); return; }
+    if (t.dataset.s) { L.subject = t.dataset.s; render(); HO.nav.replace(snap()); return; }
+    if (t.dataset.g) { L.grade = +t.dataset.g; go("topics"); return; }
     if (t.dataset.t) { L.topic = t.dataset.t; nextQuestion(); return; }
     if (t.classList.contains("opt") && !L.answered) {
       L.answered = true;
@@ -188,9 +197,11 @@
     if (e.target.id === "newProf") { e.preventDefault(); choose($("profName").value); }
   });
 
-  HO.onShow("learn", function () {
+  HO.onShowLearn = function () {
     if (!L.profile) L.view = "profile";
     else if (L.view === "quiz" && L.answered) L.view = "topics";
     render();
-  });
+    HO.nav.replace(snap());
+  };
+  HO.onShow("learn", HO.onShowLearn);
 })();

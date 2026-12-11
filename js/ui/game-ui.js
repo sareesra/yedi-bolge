@@ -75,11 +75,11 @@
       state = HO.Game.create({ players: setup.rows, target: +$("target").value, timer: $("timerOn").checked ? 45 : 0 });
     } catch (err) { $("setupErr").textContent = err.message; return; }
     region = null;
-    HO.show("board");
+    HO.show("board", { replace: true });
   });
 
   HO.onShow("setup", function () {
-    if (state && !state.over && state.log.length) { HO.show("board"); return; }
+    if (state && !state.over && state.log.length) { HO.show("board", { replace: true }); return; }
     renderSetup();
   });
 
@@ -132,7 +132,7 @@
   $("quitGame").addEventListener("click", function () {
     if (HO.confirmTwice($("quitGame"), "Puanlar silinecek. Emin misin?")) { state = null; HO.show("home"); }
   });
-  HO.onShow("board", function () { if (!state) { HO.show("setup"); return; } renderBoard(); });
+  HO.onShow("board", function () { if (!state) { HO.show("setup", { replace: true }); return; } renderBoard(); });
 
   /* ---------- SORU KARTI ---------- */
   function openCard(c) {
@@ -193,14 +193,14 @@
     if (e.target.id === "cardNext") {
       $("cardDlg").close();
       region = null;
-      if (state.over) HO.show("winner"); else renderBoard();
+      if (state.over) HO.show("winner", { replace: true }); else renderBoard();
     }
   });
   $("cardDlg").addEventListener("cancel", function (e) { e.preventDefault(); }); // Esc ile kart kapanmasın
 
   /* ---------- KAZANAN ---------- */
   HO.onShow("winner", function () {
-    if (!state || !state.over) { HO.show("setup"); return; }
+    if (!state || !state.over) { HO.show("setup", { replace: true }); return; }
     var w = state.players[state.winner];
     var rank = state.players.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return b.p.score - a.p.score; });
     $("winBox").innerHTML = '<div class="win-pawn">' + HO.pawnImg(w.pawn, "xl") + '</div>' +
@@ -214,7 +214,7 @@
   document.addEventListener("click", function (e) {
     if (e.target.id === "again") {
       state = HO.Game.create({ players: state.players.map(function (p) { return { name: p.name, pawn: p.pawn }; }), target: state.target, timer: state.timer });
-      region = null; HO.show("board");
+      region = null; HO.show("board", { replace: true });
     }
   });
 })();
