@@ -41,7 +41,7 @@
     if (!opts.mini) {
       labels = HO.REGIONS.map(function (r) {
         var c = centers[r.id];
-        return '<text class="rlabel" x="' + c.x.toFixed(0) + '" y="' + (c.y + 26).toFixed(0) + '" text-anchor="middle">' + r.name + '</text>';
+        return '<text class="rlabel" x="' + c.x.toFixed(0) + '" y="' + (c.y + 30).toFixed(0) + '" text-anchor="middle">' + r.name + '</text>';
       }).join("");
     }
 
@@ -51,8 +51,8 @@
         var pid = opts.owners[r.id];
         if (!pid) return "";
         var p = HO.pawnById(pid), c = centers[r.id];
-        return '<g class="owner" data-region="' + r.id + '" transform="translate(' + (c.x - 16).toFixed(0) + ',' + (c.y - 40).toFixed(0) + ')">' +
-          '<svg width="32" height="48" viewBox="0 0 64 96">' + p.svg.replace(/^<svg[^>]*>|<\/svg>$/g, "") + '</svg></g>';
+        return '<g class="owner" data-region="' + r.id + '" transform="translate(' + (c.x - 22).toFixed(0) + ',' + (c.y - 56).toFixed(0) + ')">' +
+          '<svg width="44" height="66" viewBox="0 0 64 96">' + p.svg.replace(/^<svg[^>]*>|<\/svg>$/g, "") + '</svg></g>';
       }).join("");
     }
 
