@@ -16,9 +16,10 @@
     eq(G.points("kolay"), 10); eq(G.points("orta"), 15); eq(G.points("zor"), 20);
   });
 
-  test("oyun 4-6 oyuncu ister", function () {
-    throws(function () { G.create({ players: players(3) }); });
+  test("oyun 2-6 oyuncu ister", function () {
+    throws(function () { G.create({ players: players(1) }); });
     throws(function () { G.create({ players: players(7).slice(0, 7).concat([{ name: "x", pawn: "zeybek" }]) }); });
+    eq(G.create({ players: players(2) }).players.length, 2);
     eq(G.create({ players: players(4) }).players.length, 4);
     eq(G.create({ players: players(6) }).players.length, 6);
   });

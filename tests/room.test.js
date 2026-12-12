@@ -25,7 +25,20 @@
     ok(R.act(r, "host", { t: "pawn", pawn: "zeybek" }).ok);
     ok(R.act(r, "a", { t: "pawn", pawn: "zeybek" }).error);
     ok(R.act(r, "a", { t: "start" }).error);
-    ok(R.act(r, "host", { t: "start" }).error, "4 kişiden az başlamamalı");
+    ok(R.act(r, "host", { t: "start" }).error, "piyonsuz oyuncu varken başlamamalı");
+    var tek = lobby(1);
+    ok(R.act(tek, "host", { t: "start" }).error, "tek kişiyle başlamamalı");
+  });
+
+  test("oda: 2 kişiyle oynanır, sıra ikisi arasında döner", function () {
+    var r = started(2);
+    ["host", "p1", "host"].forEach(function (who) {
+      eq(R.current(r), who);
+      ok(R.act(r, who, { t: "region", region: "ege" }).ok);
+      ok(R.act(r, who, { t: "diff", d: "kolay" }, 0, rng0).ok);
+      ok(R.act(r, who, { t: "answer", i: 0 }).ok);
+      ok(R.act(r, who, { t: "next" }).ok);
+    });
   });
 
   test("oda: sırası olmayan oynayamaz, cevap kartı açılmadan gönderilmez", function () {
