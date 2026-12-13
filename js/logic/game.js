@@ -5,7 +5,7 @@
 
   function create(opts) {
     var ps = opts.players || [];
-    if (ps.length < 2 || ps.length > 6) throw new Error("Oyun 2 ile 6 oyuncu arasında oynanır.");
+    if (ps.length < 2 || ps.length > 7) throw new Error("Oyun 2 ile 7 oyuncu arasında oynanır.");
     var seen = {};
     ps.forEach(function (p) {
       if (!p.pawn) throw new Error("Her oyuncu bir piyon seçmeli.");

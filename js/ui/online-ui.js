@@ -39,7 +39,7 @@
     menu: function () {
       var name = HO.store.get("yb.onlineName", "");
       return '<h2>Çevrimiçi oyun</h2>' +
-        '<p class="lead">Herkes kendi telefonundan ya da bilgisayarından oynar. Biri oda kurar, diğerleri 4 harfli kodla katılır. 2–6 kişi oynanır.</p>' +
+        '<p class="lead">Herkes kendi telefonundan ya da bilgisayarından oynar. Biri oda kurar, diğerleri 4 harfli kodla katılır. 2–7 kişi oynanır.</p>' +
         '<form class="online-form" id="onlineForm">' +
           '<label for="oName">Adın</label><input id="oName" maxlength="18" autocomplete="off" value="' + esc(name) + '" placeholder="Adın">' +
           '<div class="online-choices">' +

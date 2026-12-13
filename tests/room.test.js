@@ -1,6 +1,6 @@
 (function () {
   var R = HO.Room;
-  var PAWNS = ["zeybek", "yoruk", "seymen", "kalpakli", "salvarli", "karadenizli"];
+  var PAWNS = ["zeybek", "yoruk", "seymen", "kalpakli", "salvarli", "karadenizli", "kilickalkan"];
   function lobby(n) {
     var room = R.create("Ev Sahibi");
     for (var i = 1; i < n; i++) R.join(room, "p" + i, "Oyuncu" + i);
@@ -10,14 +10,14 @@
   function started(n) { var r = lobby(n); R.act(r, "host", { t: "settings", timer: false }); eq(R.act(r, "host", { t: "start" }).ok, true); return r; }
   var rng0 = function () { return 0; };
 
-  test("oda: katılma, aynı ad ve 6 kişi sınırı", function () {
+  test("oda: katılma, aynı ad ve 7 kişi sınırı", function () {
     var r = R.create("Sare");
     ok(R.join(r, "a", "Mihrimah").ok);
     ok(R.join(r, "b", "mihrimah").error, "aynı ad kabul edilmemeli");
     ok(R.join(r, "c", "  ").error, "boş ad kabul edilmemeli");
-    for (var i = 0; i < 4; i++) R.join(r, "x" + i, "O" + i);
-    eq(r.members.length, 6);
-    ok(R.join(r, "y", "Fazla").error, "7. kişi girmemeli");
+    for (var i = 0; i < 5; i++) R.join(r, "x" + i, "O" + i);
+    eq(r.members.length, 7);
+    ok(R.join(r, "y", "Fazla").error, "8. kişi girmemeli");
   });
 
   test("oda: aynı piyonu iki kişi seçemez, oyunu sadece host başlatır", function () {
@@ -39,6 +39,15 @@
       ok(R.act(r, who, { t: "answer", i: 0 }).ok);
       ok(R.act(r, who, { t: "next" }).ok);
     });
+  });
+
+  test("oda: 7 kişiyle başlar, tur yedinciden sonra başa döner", function () {
+    var r = started(7);
+    for (var i = 0; i < 7; i++) {
+      eq(R.current(r), i ? "p" + i : "host");
+      R.act(r, "host", { t: "skip" });
+    }
+    eq(R.current(r), "host");
   });
 
   test("oda: sırası olmayan oynayamaz, cevap kartı açılmadan gönderilmez", function () {

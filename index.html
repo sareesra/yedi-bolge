@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yedi Bölge</title>
-<meta name="claude:search" content="Türkiye'nin yedi bölgesini gösteren altıgen hücreli bir harita üzerinde oynanan bilgi yarışması ve sınava hazırlık sitesi. 2-6 oyuncu yöresel kıyafetli piyonlar seçer, bölge ve zorluk seçip 5 şıklı soruları cevaplar. Öğrenme modunda tarih, edebiyat ve coğrafya sorularıyla zorlanılan konulara göre soru gelir.">
+<meta name="claude:search" content="Türkiye'nin yedi bölgesini gösteren altıgen hücreli bir harita üzerinde oynanan bilgi yarışması ve sınava hazırlık sitesi. 2-7 oyuncu yöresel kıyafetli piyonlar seçer, bölge ve zorluk seçip 5 şıklı soruları cevaplar. Öğrenme modunda tarih, edebiyat ve coğrafya sorularıyla zorlanılan konulara göre soru gelir.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -32,7 +32,7 @@
         <div class="modes">
           <button class="mode game" data-go="setup">
             <b>Oyun modu</b>
-            <span>2–6 oyuncu, yöresel piyonlar, 7 bölgede soru kartları</span>
+            <span>2–7 oyuncu, yöresel piyonlar, 7 bölgede soru kartları</span>
           </button>
           <button class="mode learn" data-go="learn">
             <b>Öğrenme modu</b>
@@ -55,7 +55,7 @@
       <div>
         <h3>Kaç kişi oynuyor?</h3>
         <div class="chips" id="countChips">
-          <button data-n="2">2</button><button data-n="3">3</button><button data-n="4" class="on">4</button><button data-n="5">5</button><button data-n="6">6</button>
+          <button data-n="2">2</button><button data-n="3">3</button><button data-n="4" class="on">4</button><button data-n="5">5</button><button data-n="6">6</button><button data-n="7">7</button>
         </div>
         <h3>Oyuncular</h3>
         <p class="hint">Bir oyuncuya tıkla, sonra sağdan piyonunu seç.</p>
@@ -120,7 +120,7 @@
       <p class="lead">Yedi Bölge, TÜBİTAK lise araştırma projeleri kapsamında edebiyat alanında hazırlanan bir oyun ve öğrenme sitesidir. Proje, Türkiye'nin yedi coğrafi bölgesinin söz varlığını (deyimler, atasözleri, yöresel söyleyişler), tarihini ve coğrafyasını bir harita oyunuyla tanıtmayı ve öğrencilerin MEB müfredatına göre sınavlara hazırlanmasını amaçlar.</p>
 
       <h3>Oyun modu</h3>
-      <p>2–6 oyuncu, aynı ekranın başında ya da çevrimiçi olarak herkes kendi telefonundan sırayla oynar. Her oyuncu, yedi bölgeden birinin yöresel kıyafetini giyen bir piyon seçer. Sırası gelen oyuncu bir bölge ve bir zorluk seçer, 5 şıklı bir soru kartı açılır. Doğru cevap kolayda 10, ortada 15, zorda 20 puan getirir. Her bölgede, o bölgeden en çok puan toplayan oyuncunun piyonu durur. Hedef puana ilk ulaşan oyunu kazanır. Projenin kutu oyunu da aynı kurallarla oynanır.</p>
+      <p>2–7 oyuncu, aynı ekranın başında ya da çevrimiçi olarak herkes kendi telefonundan sırayla oynar. Her oyuncu, yedi bölgeden birinin yöresel kıyafetini giyen bir piyon seçer. Sırası gelen oyuncu bir bölge ve bir zorluk seçer, 5 şıklı bir soru kartı açılır. Doğru cevap kolayda 10, ortada 15, zorda 20 puan getirir. Her bölgede, o bölgeden en çok puan toplayan oyuncunun piyonu durur. Hedef puana ilk ulaşan oyunu kazanır. Projenin kutu oyunu da aynı kurallarla oynanır.</p>
       <p>Çevrimiçi oyunda oyunculardan biri oda kurar, diğerleri 4 harfli oda koduyla katılır. Cihazlar birbirine doğrudan bağlanır (WebRTC, PeerJS). Oyunun durumu odayı kuranın cihazında tutulur, sunucuya kayıt yapılmaz.</p>
 
       <h3>Öğrenme modu nasıl uyum sağlar?</h3>

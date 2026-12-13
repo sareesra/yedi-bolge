@@ -5,7 +5,7 @@
   }
   var CARDS = [card("m1", "marmara", "kolay"), card("m2", "marmara", "kolay"), card("e1", "ege", "zor"), card("e2", "ege", "orta")];
   function players(n) {
-    var ids = ["zeybek", "yoruk", "seymen", "kalpakli", "salvarli", "karadenizli"];
+    var ids = ["zeybek", "yoruk", "seymen", "kalpakli", "salvarli", "karadenizli", "kilickalkan"];
     var out = [];
     for (var i = 0; i < n; i++) out.push({ name: "O" + i, pawn: ids[i] });
     return out;
@@ -16,12 +16,12 @@
     eq(G.points("kolay"), 10); eq(G.points("orta"), 15); eq(G.points("zor"), 20);
   });
 
-  test("oyun 2-6 oyuncu ister", function () {
+  test("oyun 2-7 oyuncu ister", function () {
     throws(function () { G.create({ players: players(1) }); });
-    throws(function () { G.create({ players: players(7).slice(0, 7).concat([{ name: "x", pawn: "zeybek" }]) }); });
+    throws(function () { G.create({ players: players(7).concat([{ name: "x", pawn: "sekizinci" }]) }); });
     eq(G.create({ players: players(2) }).players.length, 2);
     eq(G.create({ players: players(4) }).players.length, 4);
-    eq(G.create({ players: players(6) }).players.length, 6);
+    eq(G.create({ players: players(7) }).players.length, 7);
   });
 
   test("aynı piyon iki oyuncuya verilemez", function () {

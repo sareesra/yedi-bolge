@@ -4,7 +4,7 @@
  * Oyuncu mesajlarına güvenilmez: sırası olmayanın hamlesi yok sayılır. */
 (function () {
   var HO = window.HO = window.HO || {};
-  var MAX = 6, MIN = 2;
+  var MAX = 7, MIN = 2;
 
   function create(hostName) {
     return {
