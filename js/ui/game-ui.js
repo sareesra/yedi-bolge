@@ -170,7 +170,7 @@
   function finish(choice) {
     clearInterval(timerId);
     if (!current) return;
-    var c = current, res = HO.Game.answer(state, c, choice);
+    var c = current, res = HO.Game.answer(state, c, choice, HO.GAME_CARDS);
     current = null;
     if (!res) return;
     document.querySelectorAll("#cardBox .opt").forEach(function (b) {
@@ -199,12 +199,17 @@
   $("cardDlg").addEventListener("cancel", function (e) { e.preventDefault(); }); // Esc ile kart kapanmasın
 
   /* ---------- KAZANAN ---------- */
+  HO.winText = function (g) { // g: oyun durumu ya da çevrimiçi görünümdeki game
+    var w = g.players[g.winner], ws = (g.winners || []).map(function (i) { return esc(g.players[i].name); });
+    var title = ws.length > 1 ? ws.slice(0, -1).join(", ") + " ve " + ws[ws.length - 1] + " berabere kazandı!" : esc(w.name) + " kazandı!";
+    return '<h2>' + title + '</h2><p class="lead">' + (g.outOfCards ? "Kartlar bitti. En yüksek puan: " + w.score + "." : w.score + " puanla hedefe ilk ulaşan oldu.") + '</p>';
+  };
   HO.onShow("winner", function () {
     if (!state || !state.over) { HO.show("setup", { replace: true }); return; }
     var w = state.players[state.winner];
     var rank = state.players.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return b.p.score - a.p.score; });
     $("winBox").innerHTML = '<div class="win-pawn">' + HO.pawnImg(w.pawn, "xl") + '</div>' +
-      '<div><h2>' + esc(w.name) + ' kazandı!</h2><p class="lead">' + w.score + ' puanla hedefe ilk ulaşan oldu.</p>' +
+      '<div>' + HO.winText(state) +
       '<ol class="scores final">' + rank.map(function (x) {
         return '<li>' + HO.pawnImg(x.p.pawn, "xs") + '<div class="sc"><div class="row"><b>' + esc(x.p.name) + '</b><span>' + x.p.score + '</span></div></div></li>';
       }).join("") + '</ol>' +

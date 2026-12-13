@@ -116,4 +116,18 @@
     }
     eq(r.phase, "over"); eq(r.game.winner, 0);
   });
+
+  test("oda: bütün kartlar biterse oyun takılmaz, kazanan belli olur", function () {
+    var r = lobby(7); R.act(r, "host", { t: "settings", target: 200, timer: false }); R.act(r, "host", { t: "start" });
+    var n = 0;
+    HO.REGIONS.forEach(function (reg) { HO.DIFFS.forEach(function (d) {
+      while (HO.Game.remaining(r.game, HO.GAME_CARDS, reg.id, d.id)) {
+        var id = R.current(r);
+        R.act(r, id, { t: "region", region: reg.id }); R.act(r, id, { t: "diff", d: d.id }, 0, rng0);
+        R.act(r, id, { t: "answer", i: id === "p3" && n < 30 ? r.card.answer : (r.card.answer + 1) % 5 });
+        R.act(r, "host", { t: "next" }); n++;
+      }
+    }); });
+    eq(n, HO.GAME_CARDS.length); eq(r.phase, "over"); eq(r.game.winner, 3); eq(R.view(r).game.outOfCards, true);
+  });
 })();

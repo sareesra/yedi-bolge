@@ -91,4 +91,29 @@
     eq(r.winner, 0); eq(s.over, true);
     eq(G.answer(s, cs[6], 2), null);
   });
+
+  test("kartlar bitince en çok puanı olan kazanır", function () {
+    var s = G.create({ players: players(2), target: 100 });
+    var cs = [card("k1", "ege", "kolay"), card("k2", "ege", "zor")];
+    var r = G.answer(s, cs[0], 2, cs);
+    eq(r.winner, null); eq(s.over, false);
+    r = G.answer(s, cs[1], 2, cs);
+    eq(r.winner, 1); eq(s.over, true); eq(s.outOfCards, true); eq(s.winners.length, 1);
+  });
+
+  test("kartlar bitince eşitlik: çok bölgesi olan kazanır, o da eşitse beraberlik", function () {
+    var cs = [card("e1", "ege", "kolay"), card("e2", "akdeniz", "zor"), card("e3", "marmara", "kolay")];
+    var s = G.create({ players: players(2), target: 100 });
+    cs.forEach(function (c) { G.answer(s, c, 2, cs); }); // O0: 10+10, 2 bölge; O1: 20, 1 bölge
+    eq(s.winner, 0); eq(s.winners.length, 1);
+    var s2 = G.create({ players: players(2), target: 100 }), c2 = [cs[0], cs[2]];
+    c2.forEach(function (c) { G.answer(s2, c, 2, c2); }); // 10-10, birer bölge
+    eq(s2.over, true); eq(s2.winners.length, 2);
+  });
+
+  test("son kartla hedefe ulaşan, kart bitişiyle değil hedefle kazanır", function () {
+    var s = G.create({ players: players(2), target: 20 }), cs = [card("h1", "ege", "zor")];
+    G.answer(s, cs[0], 2, cs);
+    eq(s.winner, 0); eq(s.outOfCards, false);
+  });
 })();

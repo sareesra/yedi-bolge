@@ -117,7 +117,7 @@
   }
 
   function finish(room, choice) {
-    var c = room.card, res = HO.Game.answer(room.game, c, choice);
+    var c = room.card, res = HO.Game.answer(room.game, c, choice, HO.GAME_CARDS);
     if (!res) return err("Bu kart zaten cevaplandı.");
     room.result = { choice: choice, answer: c.answer, correct: res.correct, points: res.points, explain: c.explain || "",
       ownerChanged: res.ownerChanged, winner: res.winner, player: res.player };
@@ -144,7 +144,7 @@
       seq: room.seq, phase: room.phase, settings: room.settings,
       members: room.members.map(function (m) { return { id: m.id, name: m.name, pawn: m.pawn, online: m.online, host: !!m.host }; }),
       order: room.order,
-      game: g && { turn: g.turn, target: g.target, timer: g.timer, owners: g.owners, winner: g.winner,
+      game: g && { turn: g.turn, target: g.target, timer: g.timer, owners: g.owners, winner: g.winner, winners: g.winners, outOfCards: g.outOfCards,
         players: g.players.map(function (p) { return { name: p.name, pawn: p.pawn, score: p.score }; }),
         left: HO.REGIONS.reduce(function (o, r) {
           o[r.id] = HO.DIFFS.map(function (d) { return HO.Game.remaining(g, HO.GAME_CARDS, r.id, d.id); }); return o;

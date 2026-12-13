@@ -113,7 +113,7 @@
       var v = O.v, g = v.game, w = g.players[g.winner];
       var rank = g.players.map(function (p) { return p; }).sort(function (a, b) { return b.score - a.score; });
       return '<div class="win"><div class="win-pawn">' + HO.pawnImg(w.pawn, "xl") + '</div>' +
-        '<div><h2>' + esc(w.name) + ' kazandı!</h2><p class="lead">' + w.score + ' puanla hedefe ilk ulaşan oldu.</p>' +
+        '<div>' + HO.winText(g) +
         '<ol class="scores final">' + rank.map(function (p) {
           return '<li>' + HO.pawnImg(p.pawn, "xs") + '<div class="sc"><div class="row"><b>' + esc(p.name) + '</b><span>' + p.score + '</span></div></div></li>';
         }).join("") + '</ol>' +
